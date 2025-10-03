@@ -1,0 +1,123 @@
+/* --- 1. Desktop & Default Styles (Large Screens) --- */
+
+.placeOrder {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    margin-top: 100px;
+    padding: 0 5%; 
+}
+
+/* Form Section: Takes 50% max width on large screens */
+.placeorder-left {
+    flex: 1; 
+    max-width: 600px;
+}
+
+/* Form Inputs */
+.placeOrder input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    outline-color: tomato; 
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* Multi-fields: Display side-by-side on desktop */
+.multifields {
+    display: flex;
+    gap: 15px;
+}
+
+.multifields input {
+    flex: 1; 
+}
+
+/* Right Section (Order Summary): Takes 50% width on large screens */
+.placeorder-right {
+    flex: 1; 
+}
+
+/* Cart Total box styling (reused from Cart component) */
+.cart-total {
+    padding: 20px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+}
+
+/* ... (Remaining .cart-total, .cart-total-details, and button styles are fine as is) ... */
+
+
+/* -------------------------------------------------------------------------- */
+/* --- 2. Tablet Responsive Breakpoint (992px and below) --- */
+
+@media (max-width: 992px) {
+    .placeOrder {
+        /* On tablets, the two main columns stack vertically */
+        flex-direction: column; 
+        gap: 40px;
+        margin-top: 50px;
+        padding: 0 3%; /* Slightly less padding */
+    }
+    
+    .placeorder-left {
+        /* Form takes full width */
+        max-width: 100%; 
+    }
+    
+    /* Make the font sizes slightly smaller for compact screens */
+    .placeOrder input {
+        font-size: 14px;
+        padding: 8px;
+    }
+    
+    /* Reduce the gap between side-by-side inputs */
+    .multifields {
+        gap: 10px;
+    }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* --- 3. Mobile Responsive Breakpoint (600px and below) --- */
+
+@media (max-width: 600px) {
+    
+    /* General spacing reduction for small phones */
+    .placeOrder {
+        margin-top: 30px;
+        padding: 0 2%;
+    }
+
+    /* Force the two-field groups (First/Last Name, City/State) to stack vertically */
+    .multifields {
+        flex-direction: column;
+        gap: 0; 
+    }
+    
+    .placeOrder input {
+        margin-bottom: 10px; /* Less space between stacked inputs */
+    }
+    
+    /* Reduce padding/margin in the order summary box */
+    .cart-total {
+        padding: 15px;
+    }
+    
+    .cart-total h2 {
+        font-size: 1.3rem;
+    }
+    
+    .cart-total-details p, 
+    .cart-total-details b {
+        font-size: 0.9rem;
+    }
+
+    .cart-total button {
+        padding: 10px 0;
+        font-size: 0.9rem;
+    }
+}

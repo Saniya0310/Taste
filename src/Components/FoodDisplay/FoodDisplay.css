@@ -1,0 +1,83 @@
+/* * The main container for the heading and dish cards.
+ * This has the light pink background.
+ */
+.food-dispaly {
+    /* Increased bottom padding is the KEY FIX to contain the dish cards */
+    padding: 32px 20px 60px 20px; /* Top: 32px, Right/Left: 20px, Bottom: 60px */
+    background: #fff4f2; /* The light pink/peach color */
+    text-align: center;
+}
+
+.food-dispaly h2 {
+    font-size: 2rem;
+    color: #49557e; /* Darker text color */
+    margin-bottom: 2rem;
+}
+
+/* * Grid container for the dish cards (FoodItem components)
+ */
+.food-display-items {
+    display: grid;
+    /* Default: 3 columns for desktop */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    justify-items: center;
+    margin-top: 20px;
+}
+
+/* * Food card styling (The white boxes)
+ */
+.food-item {
+    width: 330px; 
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+/* Hover effect */
+.food-item:hover {
+    transform: translateY(-5px);
+}
+
+/* * Food image styling 
+ */
+.food-item-image {
+    width: 100%;
+    height: 200px; /* fixed height for desktop images */
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* --- MEDIA QUERIES FOR RESPONSIVENESS --- */
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+    .food-display-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+
+    .food-display-items {
+        /* FIX: Set to 2 columns for screens <= 600px */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px; /* You might want to reduce the gap on smaller screens */
+    }
+
+    .food-item {
+        /* Allow the card to take up the full width of its new, smaller column */
+        width: 100%;       
+        height: auto; /* Let content determine height */
+    }
+
+    .food-item-image {
+        /* Adjust image size for the smaller column width */
+        width: 100%; 
+        height: 120px; /* Reduced height for smaller columns */
+    }
+}

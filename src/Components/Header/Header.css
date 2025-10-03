@@ -1,0 +1,147 @@
+/* --- 1. Main Header Container (.header) --- */
+.header {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  
+  /* background property is still correctly removed to allow the <img> to show */
+  
+  border-radius: 10px;
+  margin: 30px auto;
+  overflow: hidden;
+  
+  /* Flexbox centers the content on top of the image */
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 0 15px; 
+}
+
+
+/* --- 2. Image Tag Styling (The Background Layer) --- */
+/* This style must be applied to the <img src={...} className='header-bg-image' /> */
+.header-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover; 
+    
+    /* Image is the lowest layer */
+    z-index: 1; 
+}
+
+
+/* --- 3. Image Overlay for Text Readability (Optional, but now working with z-index) --- */
+.header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; 
+}
+
+
+/* --- 4. Header Content (.header-content) - CRITICAL FIX HERE --- */
+.header-content {
+  /* CRITICAL: Must be the highest z-index to be visible */
+  z-index: 3; 
+
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 100%; 
+  box-sizing: border-box; 
+}
+
+/* Headline styling */
+.header-content h2 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  word-wrap: break-word; 
+}
+
+/* Paragraph styling */
+.header-content p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  word-wrap: break-word;
+  text-align: justify;
+}
+
+/* Button styling */
+.header-content button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #fff;
+  color: #ff4500;
+  border: none;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.header-content button:hover {
+  background-color: #ff4500;
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .header {
+    height: 400px;
+    padding: 0 20px;
+  }
+
+  .header-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .header-content p {
+    font-size: 1.1rem;
+    text-align: justify;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto; 
+    padding: 20px;
+  }
+
+  .header-content {
+    padding: 15px;
+  }
+
+  .header-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .header-content p {
+    font-size: 1rem;
+    text-align: justify;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .header-content p {
+    display: none;
+  }
+
+  .header-content button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}

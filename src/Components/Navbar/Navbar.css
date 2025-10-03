@@ -1,0 +1,155 @@
+/* Desktop styles (your existing styles) */
+.navbar {
+    padding: 20px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+.logo { width: 150px; }
+.navbar-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    font-size: 18px;
+    color: black;
+}
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.navbar button {
+    background: transparent;
+    font-size: 16px;
+    color: #49557e;
+    border: 1px solid tomato;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.navbar button:hover { background-color: #fff4f2; }
+.navbar .active { padding-bottom: 2px; border-bottom: 2px solid #49557e; }
+.navbar li { cursor: pointer; }
+.navbar-search-icon { position: relative; }
+.navbar-search-icon .dot {
+    position: absolute;
+    min-width: 10px;
+    min-height: 10px;
+    background-color: tomato;
+    border-radius: 5px;
+    top: -8px;
+    right: -8px;
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .navbar-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh; /* full screen */
+        background-color: #fff;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px; /* spacing between items */
+        font-size: 22px;
+        display: none; /* hide by default */
+        z-index: 200;
+        transition: all 0.3s ease;
+    }
+    .navbar-menu.active { display: flex; } /* show when active */
+    .navbar-menu li { border-bottom: none; padding: 10px 0; }
+
+    .hamburger { display: flex; }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.4);
+        z-index: 150;
+    }
+}
+@media (max-width: 768px) {
+    /* Navbar full-screen menu */
+    .navbar-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #fff;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 25px; /* slightly smaller spacing */
+        font-size: 20px; /* smaller menu font */
+        display: none; 
+        z-index: 200;
+        transition: all 0.3s ease;
+    }
+    .navbar-menu.active { display: flex; }
+    .navbar-menu li { padding: 8px 0; }
+
+    /* Hamburger menu */
+    .hamburger { display: flex; }
+
+    /* Overlay behind menu */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.4);
+        z-index: 150;
+    }
+
+    /* Navbar-right adjustments */
+    .navbar-right {
+        gap: 10px; /* less spacing */
+    }
+
+    .navbar-right img {
+        width: 20px; /* smaller icons */
+        height: 20px;
+    }
+
+    .navbar button {
+        padding: 5px 15px; /* smaller button */
+        font-size: 14px;
+    }
+
+    .navbar-search-icon .dot {
+        min-width: 6px; /* smaller notification dot */
+        min-height: 6px;
+        top: -5px;
+        right: -5px;
+    }
+
+    /* Logo smaller */
+    .logo {
+        width: 120px;
+    }
+}

@@ -1,0 +1,186 @@
+/* Base card styling */
+.food-item {
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 14px;
+  width: 330px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Images */
+.food-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+/* Name and description */
+.food-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #49557e;
+  margin-bottom: 8px;
+}
+
+.food-desc {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* Price */
+.food-price {
+  font-size: 1rem;
+  padding: 4px 8px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  color: #49557e;
+  text-align: center;
+  margin: 6px auto;
+  box-sizing: border-box;
+  font-weight: 500;
+}
+
+/* Rating star */
+.rating-star {
+  width: 110px; /* row of stars */
+  height: auto;
+  margin-left: 8px;
+  display: inline-block;
+}
+
+/* Counter & buttons */
+.food-item-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  padding: 4px 10px;
+  margin: 12px auto;
+  justify-content: center;
+}
+
+.add {
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  margin: 12px auto;
+  display: block;
+}
+
+/* -------------------- Responsive -------------------- */
+
+/* Large tablet / small desktop */
+@media (max-width: 1200px) {
+  .food-item {
+    width: 280px;
+    padding: 12px;
+  }
+
+  .food-img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .food-name {
+    font-size: 1.05rem;
+  }
+
+  .food-desc {
+    font-size: 0.9rem;
+  }
+
+  .food-price {
+    font-size: 0.9rem;
+    padding: 3px 6px;
+  }
+
+  .rating-star {
+    width: 90px;
+  }
+
+  .add {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .food-item {
+    width: 220px;
+    padding: 10px;
+  }
+
+  .food-img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .food-name {
+    font-size: 1rem;
+  }
+
+  .food-desc {
+    font-size: 0.85rem;
+  }
+
+  .food-price {
+    font-size: 0.85rem;
+  }
+
+  .rating-star {
+    width: 70px;
+  }
+
+  .add {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .food-item {
+    width: 150px;
+    padding: 8px;
+  }
+
+  .food-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .food-name {
+    font-size: 0.95rem;
+  }
+
+  .food-desc {
+    font-size: 0.8rem;
+  }
+
+  .food-price {
+    font-size: 0.75rem;
+    padding: 2px 5px;
+  }
+
+  .rating-star {
+    width: 60px;
+  }
+
+  .add {
+    width: 28px;
+    height: 28px;
+  }
+}

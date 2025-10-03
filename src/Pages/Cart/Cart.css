@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------------ */
+/* --- 1. Desktop & Laptop Styles (Default > 992px) --- */
+/* ------------------------------------------------------------------ */
+
+.cart {
+    margin-top: 40px;
+    padding: 0 5%; 
+}
+
+/* Cart Table Header and Items Grid Definition (6 Columns) */
+.cart-items-itle,
+.cart-item-item {
+    display: grid;
+    /* Image, Name, Price, Quantity, Total, Remove */
+    grid-template-columns: 1fr 2.5fr 1fr 1fr 1fr 0.5fr; 
+    align-items: center;
+}
+
+.cart-items-itle {
+    color: #555;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Separator */
+.cart hr {
+    height: 1px;
+    background-color: #e2e2e2;
+    border: none;
+    margin: 10px 0;
+}
+
+/* Individual Cart Item Styling */
+.cart-item-item {
+    padding: 10px 0;
+    font-size: 0.9rem;
+}
+
+.cart-item-item img {
+    width: 60px; 
+    height: 60px; /* Set explicit height to maintain aspect ratio */
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 2.5px 0;
+    /* User's custom border style */
+    border: solid 0.5px rgba(252, 112, 61, 0.562); 
+}
+
+.cart-item-item p:nth-child(6) {
+    /* 'X' Remove button styling */
+    cursor: pointer;
+    color: #ff4747;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.cart-item-item p:nth-child(6):hover {
+    color: #d10000;
+}
+
+/* --- Cart Bottom Section (Total & Promo) --- */
+
+.cart-bottom {
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between; 
+    gap: 50px; 
+    min-width: 0; 
+}
+
+/* Cart Total Styling (Left Column) */
+.cart-total {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-total h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.cart-total-details {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+/* Separator line for the final total */
+.cart-total-details:last-of-type {
+    border-top: 2px solid #a0a0a0;
+    padding-top: 15px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Checkout Button */
+.cart-total button {
+    border: none;
+    color: white;
+    background-color: tomato;
+    width: 100%; 
+    padding: 12px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.cart-total button:hover {
+    background-color: #ff6347;
+}
+
+/* Promo Code Section (Right Column) */
+
+.cart-promocode {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-promocode p {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.cart-promocode-input {
+    display: flex;
+    width: 100%;
+    margin-top: 10px;
+    max-width: 450px; 
+    border-radius: 4px;
+    overflow: hidden; 
+}
+
+.cart-promocode-input input {
+    border: 1px solid #ccc;
+    outline: none;
+    padding: 10px 15px;
+    flex: 1; 
+    font-size: 0.9rem;
+}
+
+.cart-promocode-input button {
+    width: 150px;
+    padding: 10px 15px;
+    background-color: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.cart-promocode-input button:hover {
+    background-color: #333;
+}
+
+/* ------------------------------------------------------------------ */
+/* --- 2. Tablet Breakpoint (max-width: 992px) --- */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 992px) {
+    /* Stack the cart total and promo code sections vertically */
+    .cart-bottom {
+        flex-direction: column; 
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    /* Constrain the promo code input width so it doesn't span the entire screen */
+    .cart-promocode-input {
+        max-width: 500px; 
+    }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* --- 3. Mobile Breakpoint (max-width: 768px) --- */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+    .cart {
+        padding: 0 2%; /* Reduce padding on smallest screens */
+    }
+
+    /* Update grid to 4 columns: Image, Name, Quantity, (empty space) */
+    .cart-items-itle,
+    .cart-item-item {
+        grid-template-columns: 0.8fr 2fr 1fr 0.5fr; 
+    }
+
+    /* Hide the non-essential columns on mobile */
+    .cart-items-itle p:nth-child(3), /* Price */
+    .cart-items-itle p:nth-child(5), /* Total */
+    .cart-items-itle p:nth-child(6) { /* Remove (hide header) */
+        display: none;
+    }
+    .cart-item-item p:nth-child(3), /* Price value */
+    .cart-item-item p:nth-child(5) { /* Total value */
+        display: none;
+    }
+    .cart-item-item p:nth-child(6) { /* 'X' Remove button */
+        /* Instead of hiding, we can simplify the action to be the last visible column */
+        font-size: 1rem;
+        text-align: right;
+    }
+    
+    .cart-bottom {
+        margin-top: 40px;
+    }
+    
+    .cart-promocode-input {
+        max-width: 100%; /* Use full width on small screens */
+    }
+}
